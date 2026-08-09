@@ -1,14 +1,21 @@
-// src/App.jsx - កែតម្រូវ
 import React from 'react'
-import AppRoute from './router/AppRoute'
+import AppRouter from './router/AppRouter'
+import { CartProvider } from './assets/components/Context' 
 import './App.css'
+
 
 function App() {
   return (
-    <div className="App">
-      <AppRoute />
-    </div>
+    <CartProvider>
+      <div className="App">
+        <AppRouter />
+      </div>
+    </CartProvider>
   )
 }
 
-export default App
+export default App;
+
+
+
+
