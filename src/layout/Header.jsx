@@ -34,20 +34,20 @@ const menus = [
     dropdown: true,
     submenus: [
       {
-        name: "Korean",
-        path: "/product/korean",
+        name: "Skincare",
+        path: "/product/skincare",
       },
       {
-        name: "Japan",
-        path: "/product/japan",
+        name: "Make up",
+        path: "/product/make_up",
       },
       {
-        name: "China",
-        path: "/product/china",
+        name: "Fragrance",
+        path: "/product/fragrance",
       },
       {
-        name: "Khmer",
-        path: "/product/khmer",
+        name: "Haircare",
+        path: "/product/haircare",
       },
     ],
   },

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { Link, useNavigate } from "react-router-dom";
 import { Pagination, Navigation, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -11,11 +12,14 @@ import {
   RotateCcw, 
   ArrowRight,
   ShoppingCart, 
+  Eye,
   Star 
 } from 'lucide-react';
 import bg from '../assets/image/bg7.jpg';
 
 const Home = () => {
+  const navigate = useNavigate();
+  
   const features = [
     {
       icon: <Truck className="w-15 h-15 text-black mb-2" />,
@@ -51,7 +55,7 @@ const Home = () => {
       title: "Discover Your Perfect Skincare",
       subtitle: "EXPERTLY CRAFTED FOR YOU",
       description: "Find the perfect products tailored to your skin's unique needs.",
-      bgImage: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=1920",
+      bgImage: "https://www.theseraphimstore.com/cdn/shop/files/IMG_1594_d223dd78-67b6-484c-8edb-c4012e173226.jpg?v=1744827742&width=2828",
     },
     {
       title: "Unlock Radiant Beauty",
@@ -64,19 +68,23 @@ const Home = () => {
   const categories = [
     {
       name: "Skincare",
-      image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=400",
+      image: "https://www.skincenterofsouthmiami.com/wp-content/uploads/2018/06/Skin-Center-of-South-Miami-Facials-and-Skin-Care.jpg",
+      path: "/product/skincare",
     },
     {
       name: "Make up",
-      image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=400",
+      image: "https://www.theseraphimstore.com/cdn/shop/files/IMG_1594_d223dd78-67b6-484c-8edb-c4012e173226.jpg?v=1744827742&width=2828",
+      path: "/product/make_up",
     },
     {
       name: "Fragrance",
-      image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=400",
+      image: "https://media.istockphoto.com/id/2148769570/photo/female-hands-holding-a-bottle-of-perfume-in-natural-morning-light.jpg?s=612x612&w=0&k=20&c=pneG75JUpT6ni_k_9GVBgE6B1JyFFixCuDqca8tNUSY=",
+      path: "/product/fragrance",
     },
     {
       name: "Haircare",
-      image: "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&q=80&w=400",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg8sfvPKnvwEvc-Ug1mUV68ZH0TDZrbgFvgsRXAcgA4I7I8YnJMuG_8f_D&s=10",
+      path: "/product/haircare",
     },
   ];
 
@@ -173,7 +181,7 @@ const Home = () => {
     },
     {
       id: 10,
-      name: "Neva lipstick  ",
+      name: "Neva lipstick",
       title: "Neva lipstick",
       price: 42.00,
       rating: 5,
@@ -286,7 +294,7 @@ const Home = () => {
     },
     {
       id: 6,
-      name: "M.A.C’s Petal Power Collection Is Why the Color Pink Was Invented: EXCLUSIVE",
+      name: "M.A.C's Petal Power Collection Is Why the Color Pink Was Invented: EXCLUSIVE",
       discount: "-40%",
       originalPrice: "$115.00",
       price: "$69.00",
@@ -335,7 +343,7 @@ const Home = () => {
       image: "https://i.pinimg.com/1200x/6f/10/3e/6f103e776458a6e97ab81516c8eefe57.jpg",
     },
     {
-      id:11 ,
+      id: 11,
       name: "White Eye Pencil",
       discount: "-40%",
       originalPrice: "$115.00",
@@ -355,7 +363,7 @@ const Home = () => {
       image: "https://i.pinimg.com/736x/e1/4b/07/e14b0751d8340e31cec731b908f7f7cf.jpg",
     },
     {
-      id:13 ,
+      id: 13,
       name: "blush",
       discount: "-40%",
       originalPrice: "$115.00",
@@ -455,7 +463,7 @@ const Home = () => {
       image: "https://i.pinimg.com/736x/20/f1/65/20f1655393dcd624a1d45728b2fae05a.jpg",
     },
     {
-      id: 23  ,
+      id: 23,
       name: "Moisturizer",
       discount: "-40%",
       originalPrice: "$115.00",
@@ -464,8 +472,13 @@ const Home = () => {
       reviews: 90,
       image: "https://i.pinimg.com/736x/37/dc/5a/37dc5aceda3c8329bd345ddd13a5309a.jpg",
     },
-    
   ];
+
+  const openProductDetail = (product) => {
+      navigate(`/product-detail/${product.id}`, {
+    state: { product },
+  });
+  };
 
   const handleBuyNow = (item) => {
     console.log("Buy now:", item);
@@ -585,10 +598,13 @@ const Home = () => {
                   <h4 className="text-black font-semibold text-sm capitalize">
                     {category.name}
                   </h4>
-                  <button className="text-gray-600 text-xs mt-1 flex items-center hover:text-black transition-colors">
-                    <span>shop now</span>
+                  <Link
+                    to={category.path}
+                    className="text-gray-600 text-lg mt-1 flex items-center hover:text-black transition-colors"
+                  >
+                    <span>Shop Now</span>
                     <ArrowRight className="w-3 h-3 ml-1" />
-                  </button>
+                  </Link>
                 </div>
               </SwiperSlide>
             ))}
@@ -655,8 +671,17 @@ const Home = () => {
                     </div>
                   </div>
 
+                  {/* Quick View Button */}
+                  <button
+                    onClick={() => openProductDetail(item)}
+                    className="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-14 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 bg-white text-gray-800 px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-sm font-medium transition-all duration-300 whitespace-nowrap z-20"
+                  >
+                    <Eye className="w-4 h-4" />
+                    Quick View
+                  </button>
+
                   {/* Bottom Label (Visible when not hovering) */}
-                  <div className="absolute bottom-0 w-full bg-gradient-to-t from-black/80 to-transparent py-6 text-center group-hover:opacity-0 transition-opacity duration-500">
+                  <div className="absolute bottom-0 w-full bg-gradient-to-t from-black/80 to-transparent py-6 text-center group-hover:opacity-0 transition-opacity duration-500 pointer-events-none">
                     <span className="text-white text-xl font-semibold">{item.title}</span>
                   </div>
                 </div>
@@ -684,18 +709,18 @@ const Home = () => {
             {[
               {
                 title: "Spring Beauty Sale",
-                subtitle: "Up to 40% Off",
-                image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&auto=format&fit=crop&q=60",
+                subtitle: "Up to 30% Off",
+                image: "https://png.pngtree.com/thumb_back/fw800/background/20260104/pngtree-premium-skincare-collection-sale-banner-with-30-off-image_20969235.webp",
               },
               {
                 title: "Summer Glow Collection",
                 subtitle: "New Arrivals",
-                image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&auto=format&fit=crop&q=60",
+                image: "https://studio.pinotspalette.com/federal-way/images/summer-skin-care-routine.jpg",
               },
               {
                 title: "Luxury Skincare",
                 subtitle: "Premium Selection",
-                image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800&auto=format&fit=crop&q=60",
+                image: "https://img.magnific.com/free-photo/woman-home-applying-cream-mask_1303-24618.jpg?semt=ais_test_b&w=740&q=80",
               },
             ].map((banner, index) => (
               <SwiperSlide key={index}>
@@ -741,7 +766,6 @@ const Home = () => {
             spaceBetween={20}
             slidesPerView={1}
             navigation
-            pagination={{ clickable: true }}
             autoplay={{
               delay: 3500,
               disableOnInteraction: false,

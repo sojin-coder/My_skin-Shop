@@ -1,13 +1,46 @@
 import React, { useState } from 'react';
+import { useNavigate, Link } from "react-router-dom"; 
 
-export default function register() {
+export default function Register() { 
+  const [name, setName] = useState(''); 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Logging in:', { email, password });
-    alert('Login successful!');
+    setIsLoading(true);
+
+
+    fetch("http://localhost/my_skincare/register.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        pwd: password,
+        role: "user", 
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        setIsLoading(false);
+        if (data.status === "success") {
+          alert("Register Successful!");
+          navigate("/login"); 
+        } else {
+          alert(data.message || "Registration failed!");
+        }
+      })
+      .catch((err) => {
+        console.error("ERROR:", err);
+        setIsLoading(false);
+        alert("Something went wrong!");
+      });
   };
 
   return (
@@ -26,20 +59,20 @@ export default function register() {
         {/* Right Form */}
         <div className="w-full md:w-1/2 p-6 flex items-center">
           <div className="w-full bg-[#7656B8] border-2 border-[#8C4382] rounded-3xl p-8">
-            
-           
 
             <h2 className="text-2xl font-bold text-white text-center mb-6">Register</h2>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+              {/* ៤. កែសម្រួល Name Input */}
               <input
-                type="name"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
                 placeholder="Name"
                 className="w-full bg-[#6B4AA8] border border-[#A14B8E] rounded-xl py-3 px-4 text-white placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400"
                 required
               />
+
               <input
                 type="email"
                 value={email}
@@ -60,9 +93,10 @@ export default function register() {
 
               <button
                 type="submit"
-                className="w-full bg-[#7D296C] hover:bg-[#6c235d] text-white font-semibold py-3 rounded-xl transition"
+                disabled={isLoading}
+                className="w-full bg-[#7D296C] hover:bg-[#6c235d] text-white font-semibold py-3 rounded-xl transition disabled:opacity-50"
               >
-                Register
+                {isLoading ? "Registering..." : "Register"}
               </button>
             </form>
 
@@ -85,10 +119,11 @@ export default function register() {
             </div>
 
             <p className="text-center text-[11px] text-gray-300 mt-6">
-              have Acc ?{' '}
-              <a href="./login.jsx" className="text-blue-400 font-semibold hover:underline">
+              Already have an Acc?{' '}
+           
+              <Link to="/login" className="text-blue-400 font-semibold hover:underline">
                 Log in
-              </a>
+              </Link>
             </p>
           </div>
         </div>
