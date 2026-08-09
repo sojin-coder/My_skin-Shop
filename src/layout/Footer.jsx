@@ -1,5 +1,4 @@
 import React from "react";
-import logo from "../assets/image/logo.png";
 import { Send } from "lucide-react";
 
 const quickLinks = [
@@ -25,7 +24,7 @@ const Footer = () => {
         {/* Logo */}
         <div>
           <div className="flex items-center gap-4 mb-5">
-            <img src={logo} alt="logo" className="w-40" />
+            <img src="../assets/image/logo.png" alt="Logo" className="h-10 w-auto" />
 
             <h2 className="text-3xl font-bold uppercase">
               MY SKIN
@@ -111,3 +110,5 @@ const Footer = () => {
 };
 
 export default Footer;
+
+

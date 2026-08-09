@@ -489,7 +489,7 @@ const Home = () => {
   };
 
   return (
-    <div className="w-full font-sans antialiased mt-[-8%]">
+    <div className="w-full font-sans antialiased mt-[-12%]">
       {/* Hero Section with Swiper */}
       <section className="bg-[#6B4BB1] min-h-[480px] text-white flex items-center overflow-hidden py-12 md:py-0 mt-[5%]">
         <Swiper

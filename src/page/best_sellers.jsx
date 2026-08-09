@@ -203,7 +203,7 @@ const products = [
         : products.filter(product => product.skinType === selectedCategory);
 
     return (
-        <div className="p-8 bg-[#6B4BB1] mt-[-2%]">
+        <div className="p-8 bg-[#6B4BB1] mt-[-7%]">
             {/* Category */}
             <div className="flex items-center gap-3 mb-8 ml-[25%]">
                 <span className="text-white">Categories:</span>

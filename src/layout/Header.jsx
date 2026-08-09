@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import {
   Search,
@@ -33,9 +34,10 @@ const menus = [
     name: "Product",
     dropdown: true,
     submenus: [
+    
       {
         name: "Skincare",
-        path: "/product/skincare",
+        path: "/product",
       },
       {
         name: "Make up",
@@ -556,7 +558,13 @@ const Header = () => {
         </div>
       )}
     </>
-  );
-};
+  )
+}
+
 
 export default Header;
+
+
+
+
+

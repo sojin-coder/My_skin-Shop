@@ -444,7 +444,7 @@ const NewArrivals = () => {
   );
 
   return (
-    <div className="w-full font-sans antialiased bg-white mt-[-3%]">
+    <div className="w-full font-sans antialiased bg-white mt-[-7%]">
 
       {/* =========================
           HERO

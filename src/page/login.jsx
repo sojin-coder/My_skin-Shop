@@ -34,7 +34,7 @@ export default function UserLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-[#7656B8] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#7656B8] flex items-center justify-center p-4 mt-[-11%]">
       <div className="w-full max-w-4xl flex flex-col md:flex-row bg-[#7656B8] rounded-xl overflow-hidden shadow-2xl">
         <div className="w-full md:w-1/2 h-[500px]">
           <img src="https://i.pinimg.com/736x/4b/25/1a/4b251a4acb0bb3c1469059d5b5366720.jpg" alt="User Login" className="w-full h-full object-cover" />

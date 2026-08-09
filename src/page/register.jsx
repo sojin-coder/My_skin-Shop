@@ -44,7 +44,7 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-[#7656B8] flex items-center justify-center p-4 mt-[-2%]">
+    <div className="min-h-screen bg-[#7656B8] flex items-center justify-center p-4 mt-[-11%]">
       <div className="w-full max-w-4xl flex flex-col md:flex-row bg-[#7656B8] rounded-xl overflow-hidden shadow-2xl">
         
         {/* Left Image */}
