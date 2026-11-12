@@ -41,7 +41,9 @@ const Product_Detail = () => {
   }
 
   return (
-    <div className="bg-white min-h-screen py-10 px-4 md:px-8">
+    // mt-[-8%] pulls the whole product page UP (same trick your Home page uses).
+    // Make it more negative (-10%, -11%) to go higher, or closer to 0 to go lower.
+    <div className="bg-white min-h-screen pt-4 pb-10 px-4 md:px-8 mt-[-8%]">
       <div className="max-w-6xl mx-auto">
         {/* Back Button */}
         <button
@@ -174,3 +176,5 @@ const Product_Detail = () => {
 };
 
 export default Product_Detail;
+
+

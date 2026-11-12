@@ -1,4 +1,3 @@
-
 import React, { useMemo, useState } from "react";
 import {
   ArrowRight,
@@ -15,6 +14,18 @@ import {
   X,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+
+// Load every product-*.jpg from assets/image automatically
+const productImages = import.meta.glob(
+  "../assets/image/product-*.{jpg,jpeg,png,webp}",
+  { eager: true, import: "default" }
+);
+
+// getImage(5) -> picture product-5.jpg
+const getImage = (n) =>
+  Object.entries(productImages).find(([path]) =>
+    new RegExp(`product-${n}\\.`).test(path)
+  )?.[1] || "";
 
 const NewArrivals = () => {
   const navigate = useNavigate();
@@ -42,7 +53,7 @@ const NewArrivals = () => {
   // =========================
   // PRODUCTS
   // =========================
-  const products = [
+  const rawProducts = [
     {
       id: 1,
       name: "Serum",
@@ -50,71 +61,63 @@ const NewArrivals = () => {
       price: "28.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://i.pinimg.com/1200x/f8/07/40/f80740a8771d68dc252afca591d11c58.jpg",
+      image: "",
       skinType: ["Oily Skin", "Acne Prone"],
       isNew: true,
       isBestSeller: true,
     },
     {
       id: 2,
-      name: "Softener",
+      name: "Biodance Sea Kelp Gel Toner",
       title: "Ongredients Skin Barrier Calming Softener 250ml",
       price: "22.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://sokoskins.shop/cdn/shop/files/Ongredients_Skin_Barrier_Calming_Softener_250ml_D5_540x.jpg?v=1785500248",
+      image: "",
       skinType: ["Dry Skin", "Sensitive Skin"],
       isNew: true,
     },
     {
       id: 3,
-      name: "Stretch Mark Cream",
+      name: "CeraVe Night Cream",
       title: "Derma:B Stretch Mark Safe Cream 180ml",
       price: "20.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://sokoskins.shop/cdn/shop/files/rbv8hll32dj2evqf5qr420st4ggvx6x4_1024x1024@2x.webp?v=1785498455",
+      image: "",
       skinType: ["Dry Skin"],
       isNew: true,
     },
     {
       id: 4,
-      name: "Cleanser",
+      name: "Low-pH Good Morning Gel Cleanser",
       title: "Ongredients Skin Barrier Moisture Deep Cleanser 120ml",
       price: "18.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://sokoskins.shop/cdn/shop/files/61ityqCScnL._SL1500_1024x1024@2x.jpg?v=1785499540",
+      image: "",
       skinType: ["Dry Skin", "Oily Skin"],
       isNew: true,
     },
     {
       id: 5,
       name: "Mask",
-      title:
-        "Centellian24 Madeca TECA Retinolsome 0.2 Firming Serum Mask 7EA",
+      title: "Centellian24 Madeca TECA Retinolsome 0.2 Firming Serum Mask 7EA",
       price: "15.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://sokoskins.shop/cdn/shop/files/XXL_p0225064395_540x.webp?v=1785497775",
+      image: "",
       skinType: ["Dry Skin"],
       isNew: true,
     },
     {
       id: 6,
       name: "Mask",
-      title:
-        "SKIN1004 Madagascar Centella Poremizing Glow Wrapping Mask 100ml",
+      title: "SKIN1004 Madagascar Centella Poremizing Glow Wrapping Mask 100ml",
       price: "24.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://sokoskins.shop/cdn/shop/files/746B1E1CBA0C4FB4BD762D7F692C9715_500x500177690685872326356c7084c9_300x300.png?v=1784735285",
+      image: "",
       skinType: ["Oily Skin", "Acne Prone"],
       isNew: true,
     },
@@ -125,8 +128,7 @@ const NewArrivals = () => {
       price: "119.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://thebodyshop.com.kh/media/catalog/product/cache/1/small_image/408x408/9df78eab33525d08d6e5fb8d27136e95/b/l/black-musk-eau-de-toilette-1040770-30ml-2-640x640_1_.jpg",
+      image: "",
       skinType: ["Make up"],
       isNew: true,
     },
@@ -138,8 +140,7 @@ const NewArrivals = () => {
       price: "200.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://m.media-amazon.com/images/I/51S3W4tnDbL._SY355_.jpg",
+      image: "",
       skinType: ["Make up"],
       isNew: true,
     },
@@ -150,8 +151,7 @@ const NewArrivals = () => {
       price: "168.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://www.romanson-cambodia.com/wp-content/uploads/8005610481005-300x300.jpg",
+      image: "",
       skinType: ["Make up"],
       isNew: true,
     },
@@ -162,7 +162,7 @@ const NewArrivals = () => {
       price: "68.90",
       rating: 4.8,
       reviews: 42,
-      image: "https://us-i.makeupstore.com/z/zp/zpdfo6kq3moe.jpg",
+      image: "",
       skinType: ["Make up"],
       isNew: true,
     },
@@ -173,7 +173,7 @@ const NewArrivals = () => {
       price: "32.45",
       rating: 4.8,
       reviews: 42,
-      image: "https://us-i.makeupstore.com/f/fd/fdpt8yovj6iv.jpg",
+      image: "",
       skinType: ["Make up"],
       isNew: true,
     },
@@ -184,7 +184,7 @@ const NewArrivals = () => {
       price: "11.45",
       rating: 4.8,
       reviews: 42,
-      image: "https://us-i.makeupstore.com/3/3m/3mexq7jes2sd.jpg",
+      image: "",
       skinType: ["Make up"],
       isNew: true,
     },
@@ -195,140 +195,94 @@ const NewArrivals = () => {
       price: "3.50",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbkFLw46uAV5sSr47ACKjc6Jy6a2JE9CPnUVvFXSmJ9sUc03nGNCHIyhV5&s=10",
+      image: "",
       skinType: ["Make up"],
       isNew: true,
     },
     {
       id: 14,
       name: "Lip Balm",
-      title: "Phka Romyal",
+      title: "NIVEA Watermelon",
       price: "10.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://pichpisey.shop/_next/image?url=https%3A%2F%2Fpichpiseyshop.sgp1.digitaloceanspaces.com%2F1781089259897-1775797227140-Romyol.png&w=384&q=75",
+      image: "",
       skinType: ["Make up"],
       isNew: true,
     },
     {
       id: 15,
-      name: "Lip Balm",
-      title: "Phka Malis",
+      name: "Lip stick",
+      title: "rom&nd lippies",
       price: "10.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://pichpisey.shop/_next/image?url=https%3A%2F%2Fpichpiseyshop.sgp1.digitaloceanspaces.com%2F1781089254472-1775797231493-Malis.png&w=384&q=75",
+      image: "",
       skinType: ["Make up"],
       isNew: true,
     },
     {
       id: 16,
-      name: "Lip Balm",
-      title: "Phka Trabekprei",
+      name: "Blush",
+      title: "The Sweetie Bear Silk Satin Blush",
       price: "10.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://pichpisey.shop/_next/image?url=https%3A%2F%2Fpichpiseyshop.sgp1.digitaloceanspaces.com%2F1781089265561-1775811348538-Trabekprei.png&w=384&q=75",
+      image: "",
       skinType: ["Make up"],
       isNew: true,
     },
     {
       id: 17,
-      name: "Night Cream",
-      title: "Night Cream Miss Sun Flower",
+      name: "Perfurm",
+      title: "Lattafa Yara Perfurm ",
       price: "8.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://s9.kh1.co/__image/w=600,h=600,fit=cover/d5/d52fc3f518bc6146aedb3e0fdcc34953880f07ac.png",
+      image: "",
       skinType: ["Dry Skin"],
       isNew: true,
     },
     {
       id: 18,
       name: "Sunscreen",
-      title: "Primer Sunscreen 2in1",
+      title: "Face Sunscreen SPF 50+",
       price: "8.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwP5-nqbX8q4cWAch1KFdRhvzaJ8JLy8BPq3VozfpmrqUpsv8dk2_cLD_m&s=10",
+      image: "",
       skinType: ["Oily Skin"],
       isNew: true,
     },
     {
       id: 19,
-      name: "Sunscreen",
-      title: "BB Filter Sunscreen",
+      name: "Cushion",
+      title: "3ce mesh cushion",
       price: "8.00",
       rating: 4.8,
       reviews: 42,
-      image:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaOgiLGYnOKaDPWyMwfox9ofv8ZtENz40aAYFotXNelgu5k-oxk3oWEEuA&s=10",
+      image: "",
       skinType: ["Oily Skin", "Acne Prone"],
       isNew: true,
     },
     {
       id: 20,
-      name: "Lip Liner",
-      title: "Deborah Lip Liner (New Colour Range)",
+      name: "Eye Liner",
+      title: "Dior Eye Liner",
       price: "7.00",
       rating: 4.8,
       reviews: 42,
-      image: "https://us-i.makeupstore.com/q/qi/qicv2lt9vaas.jpg",
-      skinType: ["Make up"],
-      isNew: true,
-    },
-    {
-      id: 21,
-      name: "Highlighter",
-      title: "Revers Lumi Strobing Professional Highlighter Palette",
-      price: "18.82",
-      rating: 4.8,
-      reviews: 42,
-      image: "https://us-i.makeupstore.com/q/q2/q2i3s17k6ew7.jpg",
-      skinType: ["Make up"],
-      isNew: true,
-    },
-    {
-      id: 22,
-      name: "Eyeshadow",
-      title: "Deborah Precious Color Eyeshadow",
-      price: "15.45",
-      rating: 4.8,
-      reviews: 42,
-      image: "https://us-i.makeupstore.com/i/iv/ivbeoholyage.jpg",
-      skinType: ["Make up"],
-      isNew: true,
-    },
-    {
-      id: 23,
-      name: "Eyeshadow",
-      title: "Dior Diorshow 5 Couleurs Eyeshadow Palette",
-      price: "57.18",
-      rating: 4.8,
-      reviews: 42,
-      image: "https://us-i.makeupstore.com/t/tk/tkygyd4pd58g.jpg",
-      skinType: ["Make up"],
-      isNew: true,
-    },
-    {
-      id: 24,
-      name: "Powder",
-      title:
-        "Guerlain Les Voilettes Translucent Compact Powder Mattifying Veil",
-      price: "51.54",
-      rating: 4.8,
-      reviews: 42,
-      image: "https://us-i.makeupstore.com/d/d6/d6pilpqcxzqo.jpg",
+      image: "",
       skinType: ["Make up"],
       isNew: true,
     },
   ];
+
+  // Each product uses the picture product-<id>.jpg
+  const products = rawProducts.map((p) => ({
+    ...p,
+    image: getImage(p.imageNo ?? p.id),
+  }));
 
   // =========================
   // TEST RESULTS
@@ -342,14 +296,12 @@ const NewArrivals = () => {
     },
     {
       percentage: "92%",
-      description:
-        "Observed a beautiful neckline in real models and acne.",
+      description: "Observed a beautiful neckline in real models and acne.",
       icon: <Users className="w-6 h-6 text-[#782372]" />,
     },
     {
       percentage: "85%",
-      description:
-        "Would recommend this New Arrival product to a friend.",
+      description: "Would recommend this New Arrival product to a friend.",
       icon: <CheckCircle className="w-6 h-6 text-[#782372]" />,
     },
   ];
@@ -371,8 +323,7 @@ const NewArrivals = () => {
     {
       icon: <CheckCircle className="w-8 h-8 text-[#782372]" />,
       title: "Recognized by chemistry experts",
-      description:
-        "Trophology of authentic analysis by Cosmetics",
+      description: "Trophology of authentic analysis by Cosmetics",
     },
   ];
 
@@ -438,36 +389,45 @@ const NewArrivals = () => {
   // =========================
   // CART COUNT
   // =========================
-  const cartCount = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   return (
-    <div className="w-full font-sans antialiased bg-white mt-[-7%]">
-
+    <div className="w-full font-sans antialiased bg-white mt-[-6%]">
       {/* =========================
           HERO
       ========================= */}
-      <section className="bg-gradient-to-r from-[#6B4BB1] to-[#8B6BC1] text-white py-16 px-4">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative overflow-hidden text-white min-h-[560px] flex items-center py-24 px-4">
+        {/* Background image */}
+        <img
+          src="https://i.pinimg.com/736x/e4/41/60/e44160c8d70d32a97c6d901eb6c3f78a.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+
+        {/* Purple color on top of the image */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#6B4BB1]/55 to-[#8B6BC1]/40" />
+
+        {/* Soft dark layer */}
+        <div className="absolute inset-0 bg-black/20" />
+
+        {/* Content */}
+        <div className="relative z-10 max-w-7xl mx-auto w-full">
           <div className="text-center">
             <div className="inline-block bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-4 py-1 rounded-full mb-4 tracking-wider">
               NEW ARRIVALS
             </div>
 
-            <h1 className="text-3xl md:text-5xl font-bold mb-4">
+            <h1 className="text-3xl md:text-5xl font-bold mb-4 drop-shadow-lg">
               Discover our latest
               <br />
-              <span className="text-yellow-300">
-                skincare collection.
-              </span>
+              <span className="text-yellow-300">skincare collection.</span>
             </h1>
 
-            <p className="text-purple-100 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
-              Discover a new generation of skincare products
-              exclusively crafted for MySkin, focusing on natural
-              ingredients and scientifically-backed formulas.
+            <p className="text-white max-w-2xl mx-auto text-sm md:text-base leading-relaxed drop-shadow">
+              Discover a new generation of skincare products exclusively crafted
+              for MySkin, focusing on natural ingredients and
+              scientifically-backed formulas.
             </p>
 
             <button
@@ -491,13 +451,12 @@ const NewArrivals = () => {
       <section className="bg-white py-16 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 inline-block relative pb-2 border-b-2 border-[#782372]">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 inline-block relative ">
               Tester Results
             </h2>
 
             <p className="text-gray-600 mt-4 max-w-2xl mx-auto text-sm">
-              We provide sample products to 500 volunteers for
-              14-day period.
+              We provide sample products to 500 volunteers for 14-day period.
             </p>
           </div>
 
@@ -507,9 +466,7 @@ const NewArrivals = () => {
                 key={index}
                 className="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition-shadow duration-300"
               >
-                <div className="flex justify-center mb-2">
-                  {result.icon}
-                </div>
+                <div className="flex justify-center mb-2">{result.icon}</div>
 
                 <div className="text-4xl md:text-5xl font-bold text-[#782372] mb-2">
                   {result.percentage}
@@ -527,15 +484,10 @@ const NewArrivals = () => {
       {/* =========================
           PRODUCTS
       ========================= */}
-      <section
-        id="products"
-        className="bg-pink-50 py-16 px-4"
-      >
+      <section id="products" className="bg-white py-16 px-4">
         <div className="max-w-7xl mx-auto">
-
           {/* HEADER */}
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
-
             <div>
               <p className="text-[#782372] text-sm font-semibold uppercase tracking-wider">
                 Explore Collection
@@ -558,9 +510,7 @@ const NewArrivals = () => {
                 <input
                   type="text"
                   value={searchQuery}
-                  onChange={(e) =>
-                    setSearchQuery(e.target.value)
-                  }
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search products..."
                   className="w-full bg-white border border-gray-200 rounded-full pl-12 pr-10 py-3 text-sm outline-none focus:border-[#782372] focus:ring-2 focus:ring-[#782372]/10 transition-all"
                 />
@@ -617,160 +567,141 @@ const NewArrivals = () => {
             )}
           </div>
 
-          {/* PRODUCTS GRID */}
+          {/* PRODUCTS GRID (Increased gap between cards: gap-8) */}
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
               {filteredProducts.map((product) => {
                 const isWishlisted = wishlist.includes(product.id);
-                const cartItem = cart.find(
-                  (item) => item.id === product.id
-                );
+                const cartItem = cart.find((item) => item.id === product.id);
 
                 return (
                   <div
                     key={product.id}
-                    className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                    className="group bg-white rounded-3xl p-6 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
                   >
-                    {/* IMAGE */}
-                    <div className="relative h-72 bg-gray-50 overflow-hidden">
+                    <div>
+                      {/* IMAGE CONTAINER with balanced margins/spacing inside */}
+                      <div className="relative h-64 bg-purple-50/50 rounded-2xl overflow-hidden mb-5">
+                        {/* BADGES */}
+                        <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
+                          {product.isNew && (
+                            <span className="bg-[#782372] text-white text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">
+                              NEW
+                            </span>
+                          )}
 
-                      {/* BADGES */}
-                      <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
-                        {product.isNew && (
-                          <span className="bg-[#782372] text-white text-[11px] font-semibold px-3 py-1 rounded-full">
-                            NEW
-                          </span>
-                        )}
+                          {product.isBestSeller && (
+                            <span className="bg-yellow-400 text-gray-900 text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">
+                              BEST SELLER
+                            </span>
+                          )}
+                        </div>
 
-                        {product.isBestSeller && (
-                          <span className="bg-yellow-400 text-gray-900 text-[11px] font-semibold px-3 py-1 rounded-full">
-                            BEST SELLER
-                          </span>
-                        )}
+                        {/* WISHLIST */}
+                        <button
+                          onClick={() => toggleWishlist(product.id)}
+                          className={`absolute top-3 right-3 z-20 w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition-all ${
+                            isWishlisted
+                              ? "bg-[#782372] text-white"
+                              : "bg-white text-gray-500 hover:text-[#782372]"
+                          }`}
+                          aria-label="Add to wishlist"
+                        >
+                          <Heart
+                            className="w-4 h-4"
+                            fill={isWishlisted ? "currentColor" : "none"}
+                          />
+                        </button>
+
+                        {/* IMAGE */}
+                        <img
+                          src={product.image}
+                          alt={product.title}
+                          onError={(e) => {
+                            e.currentTarget.style.visibility = "hidden";
+                          }}
+                          className="w-full h-full object-cover p-3 group-hover:scale-105 transition-transform duration-500 rounded-2xl"
+                        />
                       </div>
 
-                      {/* WISHLIST */}
-                      <button
-                        onClick={() =>
-                          toggleWishlist(product.id)
-                        }
-                        className={`absolute top-3 right-3 z-20 w-10 h-10 rounded-full flex items-center justify-center shadow-sm transition-all ${
-                          isWishlisted
-                            ? "bg-[#782372] text-white"
-                            : "bg-white text-gray-500 hover:text-[#782372]"
-                        }`}
-                        aria-label="Add to wishlist"
-                      >
-                        <Heart
-                          className="w-5 h-5"
-                          fill={
-                            isWishlisted
-                              ? "currentColor"
-                              : "none"
-                          }
-                        />
-                      </button>
+                      {/* CONTENT */}
+                      <div className="px-1">
+                        {/* CATEGORY */}
+                        <p className="text-xs text-[#782372] font-bold uppercase tracking-wider">
+                          {product.name}
+                        </p>
 
-                      {/* IMAGE */}
-                      <img
-                        src={product.image}
-                        alt={product.title}
-                        className="w-full h-full object-contain p-6 group-hover:scale-105 transition-transform duration-500"
-                      />
+                        {/* TITLE */}
+                        <button
+                          onClick={() => openProductDetail(product)}
+                          className="text-left w-full mt-1.5"
+                        >
+                          <h3 className="font-bold text-gray-900 text-base line-clamp-2 min-h-[48px] hover:text-[#782372] transition-colors">
+                            {product.title}
+                          </h3>
+                        </button>
 
-                      {/* QUICK VIEW */}
-                      <button
-                        onClick={() =>
-                          openProductDetail(product)
-                        }
-                        className="absolute bottom-4 left-1/2 -translate-x-1/2 translate-y-14 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 bg-white text-gray-800 px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-sm font-medium transition-all duration-300 whitespace-nowrap"
-                      >
-                        <Eye className="w-4 h-4" />
-                        Quick View
-                      </button>
-                      
-                    </div>
-
-                    {/* CONTENT */}
-                    <div className="p-5">
-
-                      {/* CATEGORY */}
-                      <p className="text-xs text-[#782372] font-semibold uppercase tracking-wide">
-                        {product.name}
-                      </p>
-
-                      {/* TITLE */}
-                      <button
-                        onClick={() =>
-                          openProductDetail(product)
-                        }
-                        className="text-left w-full"
-                      >
-                        <h3 className="font-semibold text-gray-900 text-base mt-2 line-clamp-2 min-h-[48px] hover:text-[#782372] transition-colors">
-                          {product.title}
-                        </h3>
-                      </button>
-
-                      {/* RATING */}
-                      <div className="flex items-center gap-2 mt-3">
-                        <div className="flex items-center">
+                        {/* RATING */}
+                        <div className="flex items-center gap-1.5 mt-2.5">
                           <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-
-                          <span className="text-sm font-semibold text-gray-800 ml-1">
+                          <span className="text-sm font-bold text-gray-800">
                             {product.rating}
+                          </span>
+                          <span className="text-sm text-gray-400">
+                            ({product.reviews})
                           </span>
                         </div>
 
-                        <span className="text-sm text-gray-400">
-                          ({product.reviews})
-                        </span>
-                      </div>
-
-                      {/* SKIN TYPES */}
-                      <div className="flex flex-wrap gap-1.5 mt-3">
-                        {product.skinType
-                          .slice(0, 2)
-                          .map((type) => (
+                        {/* SKIN TYPES */}
+                        <div className="flex flex-wrap gap-1.5 mt-3">
+                          {product.skinType.slice(0, 2).map((type) => (
                             <span
                               key={type}
-                              className="text-[10px] bg-gray-100 text-gray-500 px-2 py-1 rounded-full"
+                              className="text-xs bg-gray-100 text-gray-500 px-3 py-1 rounded-full font-medium"
                             >
                               {type}
                             </span>
                           ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* PRICE + ACTIONS */}
+                    <div className="mt-6 pt-4 border-t border-gray-100 px-1 flex items-center justify-between">
+                      <div>
+                        <p className="text-xs text-gray-400">Price</p>
+                        <span className="text-xl font-bold text-gray-900">
+                          ${product.price}
+                        </span>
                       </div>
 
-                      {/* PRICE + CART */}
-                      <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
+                      <div className="flex items-center gap-2">
+                        {/* VIEW BUTTON */}
+                        <button
+                          onClick={() => openProductDetail(product)}
+                          className="px-4 py-2 rounded-full border border-[#782372] text-[#782372] hover:bg-purple-50 text-sm font-medium transition-colors"
+                        >
+                          View
+                        </button>
 
-                        <div>
-                          <p className="text-xs text-gray-400">
-                            Price
-                          </p>
-
-                          <span className="text-xl font-bold text-gray-900">
-                            ${product.price}
-                          </span>
-                        </div>
-
+                        {/* CART BUTTON */}
                         <button
                           onClick={() => addToCart(product)}
-                          className={`relative w-11 h-11 rounded-full flex items-center justify-center transition-all duration-300 ${
+                          className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
                             cartItem
                               ? "bg-green-600 text-white"
-                              : "bg-[#782372] text-white hover:bg-[#621d5d]"
+                              : "border border-gray-200 text-gray-700 hover:border-[#782372] hover:text-[#782372]"
                           }`}
                           aria-label="Add to cart"
                         >
                           {cartItem ? (
-                            <CheckCircle className="w-5 h-5" />
+                            <CheckCircle className="w-4 h-4" />
                           ) : (
-                            <ShoppingCart className="w-5 h-5" />
+                            <ShoppingCart className="w-4 h-4" />
                           )}
 
                           {cartItem && (
-                            <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] w-5 h-5 rounded-full flex items-center justify-center">
+                            <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center">
                               {cartItem.quantity}
                             </span>
                           )}
@@ -820,9 +751,7 @@ const NewArrivals = () => {
                     {cartCount > 1 ? "s" : ""} in your cart
                   </p>
 
-                  <p className="text-sm text-gray-500">
-                    Ready to checkout?
-                  </p>
+                  <p className="text-sm text-gray-500">Ready to checkout?</p>
                 </div>
               </div>
 
@@ -859,9 +788,7 @@ const NewArrivals = () => {
                   {badge.title}
                 </h3>
 
-                <p className="text-gray-500 text-xs">
-                  {badge.description}
-                </p>
+                <p className="text-gray-500 text-xs">{badge.description}</p>
               </div>
             ))}
           </div>
@@ -872,3 +799,6 @@ const NewArrivals = () => {
 };
 
 export default NewArrivals;
+
+
+

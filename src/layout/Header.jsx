@@ -1,16 +1,15 @@
-
 import React, { useEffect, useState } from "react";
 import {
   Search,
-  User,
   ChevronDown,
-  ShoppingBag,
+  ShoppingCart,
   Menu,
   X,
   LogIn,
   UserPlus,
+  PhoneCall,
+  Heart,
 } from "lucide-react";
-import logo from "../assets/image/logo.png";
 import { NavLink, useLocation } from "react-router-dom";
 
 const menus = [
@@ -34,18 +33,17 @@ const menus = [
     name: "Product",
     dropdown: true,
     submenus: [
-    
       {
         name: "Skincare",
         path: "/product",
       },
       {
-        name: "Make up",
+        name: "Makeup",
         path: "/product/make_up",
       },
       {
-        name: "Fragrance",
-        path: "/product/fragrance",
+        name: "Fragrances",
+        path: "/product/fragrances",
       },
       {
         name: "Haircare",
@@ -66,25 +64,16 @@ const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [productOpen, setProductOpen] = useState(false);
   const [mobileProductOpen, setMobileProductOpen] = useState(false);
-  const [userOpen, setUserOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
-
-  // លុប useEffect ដែលទាក់ទងនឹង isScrolled ចេញ
 
   useEffect(() => {
     setMobileMenuOpen(false);
     setMobileProductOpen(false);
-    setUserOpen(false);
     setProductOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (!event.target.closest(".user-dropdown")) {
-        setUserOpen(false);
-      }
-
       if (!event.target.closest(".product-dropdown")) {
         setProductOpen(false);
       }
@@ -109,30 +98,29 @@ const Header = () => {
     if (!searchValue.trim()) return;
 
     console.log("Search:", searchValue);
-    // បិទ search modal បន្ទាប់ពី search
-    setSearchOpen(false);
   };
+
+  // Shared style for plain icon buttons (no circle)
+  const plainIcon =
+    "relative flex items-center justify-center p-1 text-gray-700 hover:text-purple-700 hover:scale-110 transition-all duration-300";
 
   return (
     <>
       <header className="sticky top-0 z-50 w-full bg-white shadow-sm pt-5 pb-4">
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+        <nav className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6 xl:gap-10 h-20">
           {/* Logo */}
-          <NavLink
-            to="/"
-            className="flex items-center flex-shrink-0"
-          >
+          <NavLink to="/" className="flex items-center flex-shrink-0">
             <img
-              src={logo}
+              src="/image/logo.jpg"
               alt="Logo"
-              className="w-[140px] sm:w-[150px] object-contain"
+              className="h-14 sm:h-16 w-auto object-contain"
             />
           </NavLink>
 
           {/* =========================
               DESKTOP MENU
           ========================= */}
-          <ul className="hidden lg:flex items-center gap-7 xl:gap-9 text-[17px] font-medium">
+          <ul className="hidden lg:flex items-center gap-6 xl:gap-12 text-[17px] font-medium">
             {menus.map((menu) => (
               <li
                 key={menu.id}
@@ -140,9 +128,7 @@ const Header = () => {
                   menu.dropdown ? "product-dropdown" : ""
                 }`}
               >
-                {/* =========================
-                    NORMAL MENU
-                ========================= */}
+                {/* NORMAL MENU */}
                 {!menu.dropdown && (
                   <NavLink
                     to={menu.path}
@@ -154,14 +140,14 @@ const Header = () => {
                       after:h-[2px]
                       after:rounded-full
                       after:bg-gradient-to-r
-                      after:from-pink-500
+                      after:from-purple-300
                       after:to-purple-500
                       after:transition-all
                       after:duration-300
                       ${
                         isActive
-                          ? "text-pink-600 after:w-full"
-                          : "text-gray-700 hover:text-pink-600 after:w-0 hover:after:w-full"
+                          ? "text-purple-500 after:w-full"
+                          : "text-gray-700 hover:text-purple-500 after:w-0 hover:after:w-full"
                       }`
                     }
                   >
@@ -169,16 +155,12 @@ const Header = () => {
                   </NavLink>
                 )}
 
-                {/* =========================
-                    PRODUCT BUTTON
-                ========================= */}
+                {/* PRODUCT BUTTON */}
                 {menu.dropdown && (
                   <>
                     <button
                       type="button"
-                      onClick={() =>
-                        setProductOpen((prev) => !prev)
-                      }
+                      onClick={() => setProductOpen((prev) => !prev)}
                       className={`relative flex items-center gap-1 pb-2 transition-all duration-300
                         after:absolute
                         after:left-0
@@ -186,14 +168,14 @@ const Header = () => {
                         after:h-[2px]
                         after:rounded-full
                         after:bg-gradient-to-r
-                        after:from-pink-500
+                        after:from-purple-300
                         after:to-purple-500
                         after:transition-all
                         after:duration-300
                         ${
                           isProductActive || productOpen
-                            ? "text-pink-600 after:w-full"
-                            : "text-gray-700 hover:text-pink-600 after:w-0 hover:after:w-full"
+                            ? "text-purple-500 after:w-full"
+                            : "text-gray-700 hover:text-purple-500 after:w-0 hover:after:w-full"
                         }`}
                     >
                       {menu.name}
@@ -206,9 +188,7 @@ const Header = () => {
                       />
                     </button>
 
-                    {/* =========================
-                        PRODUCT DROPDOWN
-                    ========================= */}
+                    {/* PRODUCT DROPDOWN */}
                     <div
                       className={`absolute left-0 top-full mt-3 w-56 rounded-2xl bg-white shadow-xl border border-gray-100 py-2 overflow-hidden transition-all duration-300 origin-top
                         ${
@@ -236,8 +216,8 @@ const Header = () => {
                             `flex items-center px-5 py-3 text-[15px] transition-all duration-200
                             ${
                               isActive
-                                ? "bg-pink-50 text-pink-600 font-medium pl-6"
-                                : "text-gray-700 hover:bg-pink-50 hover:text-pink-600 hover:pl-6"
+                                ? "bg-purple-50 text-purple-500 font-medium pl-6"
+                                : "text-gray-700 hover:bg-purple-50 hover:text-purple-500 hover:pl-6"
                             }`
                           }
                         >
@@ -252,96 +232,76 @@ const Header = () => {
           </ul>
 
           {/* =========================
-              RIGHT ICONS
+              RIGHT ICONS (DESKTOP)
           ========================= */}
-          <div className="hidden lg:flex items-center gap-4">
-            {/* Search */}
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="p-2.5 rounded-full hover:bg-pink-50 text-gray-700 hover:text-pink-600 transition-all duration-300"
-              aria-label="Search"
+          <div className="hidden lg:flex items-center gap-6 xl:gap-9">
+            {/* Search box */}
+            <form onSubmit={handleSearch} className="relative w-40 xl:w-72">
+              <Search
+                size={18}
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+              />
+              <input
+                type="text"
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
+                placeholder="Search products..."
+                className="w-full h-11 pl-11 pr-4 rounded-lg border border-gray-300 bg-white text-gray-700 text-[15px] outline-none focus:border-purple-700 transition-all duration-300"
+              />
+            </form>
+
+            {/* Contact */}
+            <NavLink to="/contact" className={plainIcon} aria-label="Contact">
+              <PhoneCall size={24} strokeWidth={1.8} />
+            </NavLink>
+
+            {/* Favorite */}
+            <NavLink
+              to="/favorites"
+              className={plainIcon}
+              aria-label="Favorites"
             >
-              <Search size={22} />
-            </button>
+              <Heart size={24} strokeWidth={1.8} />
 
-            {/* User */}
-            <div className="relative user-dropdown">
-              <button
-                type="button"
-                onClick={() =>
-                  setUserOpen((prev) => !prev)
-                }
-                className="p-2.5 rounded-full hover:bg-pink-50 text-gray-700 hover:text-pink-600 transition-all duration-300"
-                aria-label="User"
-              >
-                <User size={22} />
-              </button>
-
-              {/* User Dropdown */}
-              <div
-                className={`absolute right-0 top-full mt-3 w-52 rounded-2xl bg-white shadow-xl border border-gray-100 overflow-hidden transition-all duration-300 origin-top-right
-                  ${
-                    userOpen
-                      ? "opacity-100 visible translate-y-0"
-                      : "opacity-0 invisible -translate-y-2"
-                  }`}
-              >
-                <div className="px-5 py-4 border-b border-gray-100">
-                  <p className="font-semibold text-gray-900">
-                    My Account
-                  </p>
-
-                  <p className="text-xs text-gray-400 mt-1">
-                    Login to manage your account
-                  </p>
-                </div>
-
-                <NavLink
-                  to="/login"
-                  onClick={() => setUserOpen(false)}
-                  className="flex items-center gap-3 px-5 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-600 transition-colors"
-                >
-                  <LogIn size={18} />
-                  Login
-                </NavLink>
-
-                <NavLink
-                  to="/register"
-                  onClick={() => setUserOpen(false)}
-                  className="flex items-center gap-3 px-5 py-3 text-gray-700 hover:bg-pink-50 hover:text-pink-600 transition-colors"
-                >
-                  <UserPlus size={18} />
-                  Register
-                </NavLink>
-              </div>
-            </div>
+              <span className="absolute -top-1 -right-2 flex items-center justify-center w-5 h-5 rounded-full bg-pink-600 text-white text-[10px] font-semibold">
+                0
+              </span>
+            </NavLink>
 
             {/* Cart */}
-            <NavLink
-              to="/cart"
-              className="relative p-2.5 rounded-full hover:bg-pink-50 text-gray-700 hover:text-pink-600 transition-all duration-300"
-              aria-label="Shopping cart"
-            >
-              <ShoppingBag size={22} />
+            <NavLink to="/cart" className={plainIcon} aria-label="Shopping cart">
+              <ShoppingCart size={24} strokeWidth={1.8} />
 
-              {/* Cart Count */}
-              <span className="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 rounded-full bg-pink-600 text-white text-[10px] font-semibold">
+              <span className="absolute -top-1 -right-2 flex items-center justify-center w-5 h-5 rounded-full bg-pink-600 text-white text-[10px] font-semibold">
                 0
               </span>
             </NavLink>
           </div>
 
           {/* =========================
-              MOBILE BUTTON
+              MOBILE BUTTONS
           ========================= */}
           <div className="flex lg:hidden items-center gap-2">
+            {/* Mobile Favorite */}
+            <NavLink
+              to="/favorites"
+              className="relative p-2 text-purple-700"
+              aria-label="Favorites"
+            >
+              <Heart size={24} />
+
+              <span className="absolute -top-1 -right-1 flex items-center justify-center w-4 h-4 rounded-full bg-pink-600 text-white text-[9px]">
+                0
+              </span>
+            </NavLink>
+
             {/* Mobile Cart */}
             <NavLink
               to="/cart"
-              className="relative p-2 text-gray-700"
+              className="relative p-2 text-purple-700"
+              aria-label="Shopping cart"
             >
-              <ShoppingBag size={24} />
+              <ShoppingCart size={24} />
 
               <span className="absolute -top-1 -right-1 flex items-center justify-center w-4 h-4 rounded-full bg-pink-600 text-white text-[9px]">
                 0
@@ -351,17 +311,11 @@ const Header = () => {
             {/* Mobile Menu */}
             <button
               type="button"
-              onClick={() =>
-                setMobileMenuOpen((prev) => !prev)
-              }
-              className="p-2 text-gray-700 hover:text-pink-600 transition-colors"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="p-2 text-gray-700 hover:text-purple-500 transition-colors"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? (
-                <X size={28} />
-              ) : (
-                <Menu size={28} />
-              )}
+              {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
         </nav>
@@ -371,24 +325,24 @@ const Header = () => {
         ========================= */}
         <div
           className={`lg:hidden overflow-hidden transition-all duration-300 border-t border-gray-100 ${
-            mobileMenuOpen
-              ? "max-h-[700px] opacity-100"
-              : "max-h-0 opacity-0"
+            mobileMenuOpen ? "max-h-[800px] opacity-100" : "max-h-0 opacity-0"
           }`}
         >
           <div className="bg-white px-5 py-5 space-y-2">
             {/* Search Mobile */}
-            <button
-              type="button"
-              onClick={() => {
-                setSearchOpen(true);
-                setMobileMenuOpen(false);
-              }}
-              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-50 text-gray-600 hover:bg-pink-50 hover:text-pink-600 transition-colors"
-            >
-              <Search size={20} />
-              <span>Search Products</span>
-            </button>
+            <form onSubmit={handleSearch} className="relative">
+              <Search
+                size={18}
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+              />
+              <input
+                type="text"
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
+                placeholder="Search products..."
+                className="w-full h-11 pl-11 pr-4 rounded-xl border border-gray-300 bg-white text-gray-700 outline-none focus:border-purple-700 transition-all"
+              />
+            </form>
 
             {/* Mobile Menus */}
             {menus.map((menu) => (
@@ -399,8 +353,8 @@ const Header = () => {
                     className={({ isActive }) =>
                       `block px-4 py-3 rounded-xl transition-all ${
                         isActive
-                          ? "bg-pink-50 text-pink-600 font-medium"
-                          : "text-gray-700 hover:bg-pink-50 hover:text-pink-600"
+                          ? "bg-purple-50 text-purple-500 font-medium"
+                          : "text-gray-700 hover:bg-purple-50 hover:text-purple-500"
                       }`
                     }
                   >
@@ -413,15 +367,11 @@ const Header = () => {
                   <>
                     <button
                       type="button"
-                      onClick={() =>
-                        setMobileProductOpen(
-                          (prev) => !prev
-                        )
-                      }
+                      onClick={() => setMobileProductOpen((prev) => !prev)}
                       className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all ${
                         isProductActive
-                          ? "bg-pink-50 text-pink-600"
-                          : "text-gray-700 hover:bg-pink-50 hover:text-pink-600"
+                          ? "bg-purple-50 text-purple-500"
+                          : "text-gray-700 hover:bg-purple-50 hover:text-purple-500"
                       }`}
                     >
                       <span>Product</span>
@@ -429,9 +379,7 @@ const Header = () => {
                       <ChevronDown
                         size={18}
                         className={`transition-transform duration-300 ${
-                          mobileProductOpen
-                            ? "rotate-180"
-                            : ""
+                          mobileProductOpen ? "rotate-180" : ""
                         }`}
                       />
                     </button>
@@ -439,43 +387,43 @@ const Header = () => {
                     {/* Mobile Submenu */}
                     <div
                       className={`ml-4 overflow-hidden transition-all duration-300 ${
-                        mobileProductOpen
-                          ? "max-h-60 mt-1"
-                          : "max-h-0"
+                        mobileProductOpen ? "max-h-60 mt-1" : "max-h-0"
                       }`}
                     >
-                      {menu.submenus.map(
-                        (submenu) => (
-                          <NavLink
-                            key={submenu.name}
-                            to={submenu.path}
-                            className={({ isActive }) =>
-                              `block px-4 py-2.5 text-sm rounded-lg transition-colors ${
-                                isActive
-                                  ? "text-pink-600 bg-pink-50"
-                                  : "text-gray-600 hover:text-pink-600 hover:bg-pink-50"
-                              }`
-                            }
-                          >
-                            {submenu.name}
-                          </NavLink>
-                        )
-                      )}
+                      {menu.submenus.map((submenu) => (
+                        <NavLink
+                          key={submenu.name}
+                          to={submenu.path}
+                          className={({ isActive }) =>
+                            `block px-4 py-2.5 text-sm rounded-lg transition-colors ${
+                              isActive
+                                ? "text-purple-500 bg-purple-50"
+                                : "text-gray-600 hover:text-purple-500 hover:bg-purple-50"
+                            }`
+                          }
+                        >
+                          {submenu.name}
+                        </NavLink>
+                      ))}
                     </div>
                   </>
                 )}
               </div>
             ))}
 
-            {/* Mobile Account */}
+            {/* Mobile Contact + Account */}
             <div className="pt-3 mt-3 border-t border-gray-100">
-              <p className="px-4 text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">
-                Account
-              </p>
+              <NavLink
+                to="/contact"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-purple-50 hover:text-purple-500"
+              >
+                <PhoneCall size={19} />
+                Contact
+              </NavLink>
 
               <NavLink
                 to="/login"
-                className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-pink-600"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-purple-50 hover:text-purple-500"
               >
                 <LogIn size={19} />
                 Login
@@ -483,7 +431,7 @@ const Header = () => {
 
               <NavLink
                 to="/register"
-                className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-pink-600"
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 hover:bg-purple-50 hover:text-purple-500"
               >
                 <UserPlus size={19} />
                 Register
@@ -493,78 +441,10 @@ const Header = () => {
         </div>
       </header>
 
-    
-      {searchOpen && (
-        <div
-          className="fixed inset-0 z-[100] bg-black/40 backdrop-blur-sm flex items-start justify-center pt-24 px-4"
-          onClick={() => setSearchOpen(false)}
-        >
-          <div
-            className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl p-5"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Search Header */}
-            <div className="flex items-center justify-between mb-5">
-              <div>
-                <h2 className="text-xl font-semibold text-gray-900">
-                  Search Products
-                </h2>
-
-                <p className="text-sm text-gray-400 mt-1">
-                  Find your favorite skincare products
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSearchOpen(false)}
-                className="p-2 rounded-full hover:bg-gray-100 text-gray-500"
-              >
-                <X size={22} />
-              </button>
-            </div>
-
-            {/* Search Form */}
-            <form
-              onSubmit={handleSearch}
-              className="flex items-center gap-3"
-            >
-              <div className="flex-1 relative">
-                <Search
-                  size={20}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                />
-
-                <input
-                  type="text"
-                  value={searchValue}
-                  onChange={(e) =>
-                    setSearchValue(e.target.value)
-                  }
-                  placeholder="Search products..."
-                  autoFocus
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-gray-200 outline-none focus:border-pink-400 focus:ring-2 focus:ring-pink-100 transition-all"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-medium hover:shadow-lg hover:scale-[1.02] transition-all"
-              >
-                Search
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
     </>
-  )
-}
-
+  );
+};
 
 export default Header;
-
-
-
 
 
